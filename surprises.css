@@ -1,0 +1,184 @@
+/* El cofre: foto protagonista y regalos legibles sobre el bosque. */
+.scene--surprises .scene-hero{position:relative;z-index:1;padding-bottom:.35rem}
+.scene--surprises .scene-hero .eyebrow{color:#f4dba9;letter-spacing:.24em}
+.scene--surprises .scene-hero h1{max-width:25ch;margin-inline:auto;text-wrap:balance;text-shadow:0 3px 20px #180d0b,0 1px 4px #180d0b}
+.scene--surprises .chest-stage{height:clamp(340px,56svh,540px)}
+.scene--surprises .chest-photo-action{z-index:2;cursor:pointer}
+.scene--surprises .chest-photo-action span{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.6rem 1.15rem;border:1px solid #f3d7a4;border-radius:999px;background:linear-gradient(150deg,#774b32f5,#3a271ef5);color:#fff2d5;font-size:.9rem;font-weight:700;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 0 #281712,0 10px 22px #100b0ac9,0 0 20px #efbf7566;text-shadow:0 1px 3px #25140c;animation:chestCallout 3s ease-in-out infinite;transition:background .25s ease,box-shadow .25s ease}
+.scene--surprises .chest-photo-action span::before{content:"✦";color:#f7d897;font-size:1.05rem;text-shadow:0 0 10px #ffe5ae}
+.scene--surprises .chest-photo-action:hover span,.scene--surprises .chest-photo-action:focus-visible span{background:linear-gradient(150deg,#925c38,#4b2e23);box-shadow:0 4px 0 #281712,0 12px 26px #100b0ae0,0 0 27px #f6d291a6}
+.scene--surprises .chest-photo-action:focus-visible{outline:none}
+.scene--surprises .chest-photo-action:focus-visible span{outline:3px solid #fff3c7;outline-offset:4px}
+@keyframes chestCallout{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+.scene--surprises .surprise-list{position:relative;z-index:1;max-width:900px;margin:.65rem auto 0;padding:1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;border:1px solid #dbbc8a75;border-radius:26px;background:linear-gradient(155deg,#30251fdc,#171921ed 72%);box-shadow:0 20px 55px #0f0d11b5,inset 0 1px #ffecd529;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.scene--surprises .surprise-list::before{content:"";position:absolute;inset:7px;border:1px solid #e1c79b2e;border-radius:20px;pointer-events:none}
+.surprise-list__heading{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:.35rem .3rem .9rem;border-bottom:1px solid #e1c79b42}
+.surprise-list__eyebrow{display:block;color:#e8be80;font-size:.68rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+.surprise-list__heading h2{margin:.18rem 0 0;color:#fff1d8;font:500 clamp(1.45rem,3vw,1.8rem)/1.15 var(--font-display);text-wrap:balance}
+.surprise-list__count{flex:none;padding:.45rem .65rem;border:1px solid #d5b47b70;border-radius:999px;background:#c9985830;color:#f7dbab;font-size:.72rem;font-weight:700;white-space:nowrap}
+.scene--surprises .surprise{position:relative;align-items:flex-start;gap:.75rem;min-height:120px;padding:1rem .85rem;border:1px solid #cda97b5c;border-radius:18px;background:linear-gradient(145deg,#503b32cf,#29252bdd);box-shadow:inset 0 1px #ffe5c522,0 8px 18px #0e0a0b61;color:#f9ecdb;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.scene--surprises .surprise.is-ready{border-color:#f1ce91ae;background:linear-gradient(140deg,#72503ad9,#34282cd9);box-shadow:inset 0 1px #ffe9ca57,0 8px 22px #130d0b87,0 0 22px #dba66238}
+.scene--surprises .surprise.is-locked{opacity:1;border-color:#d1b5954a;background:linear-gradient(145deg,#342f30db,#20242bdc)}
+.scene--surprises .surprise.is-ready:hover{transform:translateY(-3px);border-color:#ffe0a7;box-shadow:inset 0 1px #ffe9ca57,0 14px 26px #130d0ba1,0 0 26px #dba66258}
+.scene--surprises .surprise:active{transform:scale(.985)}
+.scene--surprises .surprise:focus-visible{outline:3px solid #ffe9b4;outline-offset:3px}
+.surprise__icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #e9cb9380;border-radius:13px;background:linear-gradient(145deg,#c6985c55,#61433070);color:#ffe3a8;box-shadow:inset 0 1px #fff2da35}
+.surprise__icon svg,.scene--surprises .surprise svg{width:22px;height:22px}
+.surprise.is-locked .surprise__icon{border-color:#aa9a8966;background:#b6a99b1a;color:#d5c7b6}
+.scene--surprises .surprise__text{display:block;padding-top:.08rem}
+.scene--surprises .surprise__text strong{color:#fff2df;font-size:1.23rem;line-height:1.15}
+.scene--surprises .surprise__subtitle{margin-top:.35rem;color:#ead1b9;font-size:.8rem;line-height:1.35}
+.scene--surprises .surprise.is-locked .surprise__subtitle{color:#d2c2b9}
+.surprise__timer{display:inline-block;margin-top:.55rem;padding:.28rem .55rem;border:1px solid #bda98d5e;border-radius:999px;background:#e8d7b91a;color:#f1d8b6;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.surprise__state{align-self:flex-start;flex:none;padding:.25rem .5rem;border-radius:999px;background:#f1d09236;color:#ffe4b2;font-size:.7rem;font-weight:700;line-height:1.1}
+.surprise.is-locked .surprise__state{background:#d7c4ad20;color:#d9c6b1}
+.scene--surprises .surprise-note{position:relative;max-width:48ch;margin:.9rem auto 1.8rem;padding:.55rem 1rem;border-radius:999px;background:#16191ec9;color:#e8d7c2;font-size:.82rem;line-height:1.4;box-shadow:0 4px 15px #100c0c70}
+
+@media(max-width:900px){
+  .scene--surprises .surprise-list{max-width:600px;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .scene--surprises .chest-stage{height:clamp(270px,47svh,430px)}
+  .scene--surprises .chest-photo-action{top:62%}
+  .scene--surprises .surprise-list{width:calc(100% - 2rem);max-width:520px;grid-template-columns:1fr;margin-top:.5rem;padding:.8rem;gap:.6rem;border-radius:22px}
+  .scene--surprises .surprise-list::before{inset:6px;border-radius:17px}
+  .surprise-list__heading{padding:.35rem .2rem .75rem}
+  .surprise-list__heading h2{font-size:1.48rem}
+  .surprise-list__count{font-size:.68rem;padding:.4rem .5rem}
+  .scene--surprises .surprise{min-height:92px;padding:.8rem;gap:.65rem}
+  .surprise__icon{width:40px;height:40px}
+  .scene--surprises .surprise__text strong{font-size:1.2rem}
+  .scene--surprises .surprise-note{max-width:calc(100% - 2rem)}
+}
+@media(max-width:370px){
+  .surprise-list__heading{align-items:flex-start;flex-direction:column;gap:.45rem}
+  .scene--surprises .surprise{gap:.5rem}
+  .surprise__state{font-size:.64rem;padding:.25rem .38rem}
+}
+@media(prefers-reduced-motion:reduce){.scene--surprises .chest-photo-action span{animation:none;transition:none}.scene--surprises .surprise{transition:none}}
+.rm .scene--surprises .chest-photo-action span{animation:none;transition:none}
+.rm .scene--surprises .surprise{transition:none}
+
+/* Tarjeta de regalo al abrir una sorpresa */
+.sheet:has(.gift-note) .sheet__panel{max-width:31rem;background:radial-gradient(120% 60% at 50% 0%,#5a3a2c 0%,#2e211d 55%,#1d1719 100%);border-color:#d9b27e66}
+.sheet:has(.gift-note) .sheet__head h2{color:#ffeccd;text-align:center;padding-left:44px}
+.sheet:has(.gift-note) .sheet__actions{margin-top:1.9rem}
+.sheet:has(.gift-note) .sheet__head [data-action="sheet-close"]{background:#ffe9c81a;border-color:#e6c08a66;color:#ffeccd}
+.gift-note{position:relative;margin:.9rem .1rem .2rem;padding:2.6rem 1.35rem 2.1rem;border-radius:6px;color:#4a2c22;
+  background:radial-gradient(90% 60% at 20% 10%,#fffaf0 0%,#0000 70%),radial-gradient(80% 70% at 90% 100%,#ecd6b4 0%,#0000 70%),linear-gradient(170deg,#fbf0dc,#f1e0c2);
+  box-shadow:0 1px 0 #fff8 inset,0 0 0 1px #c9a77a66,0 18px 40px -12px #000c,0 4px 10px #0006;
+  animation:giftUnfold .7s cubic-bezier(.2,.8,.25,1) both}
+.gift-note::before{content:"";position:absolute;inset:9px;border:1px solid #b98d5a59;border-radius:3px;pointer-events:none}
+.gift-note__ribbon{position:absolute;left:0;right:0;top:14px;height:16px;background:linear-gradient(180deg,#b84a5e,#8c2f45 60%,#7a2639);box-shadow:0 2px 4px #5a1a2a55;animation:giftRibbon .8s ease-out .15s both;transform-origin:left}
+.gift-note__bow{position:absolute;left:50%;top:-6px;width:84px;height:48px;translate:-50% 0;animation:giftBow .6s cubic-bezier(.3,1.6,.5,1) .55s both}
+.gift-note__bow i{position:absolute;top:6px;width:38px;height:28px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(60% 60% at 40% 35%,#d86a7e,#9a3449 70%,#7a2639);box-shadow:inset 0 -3px 5px #5a1a2a80}
+.gift-note__bow i:first-child{left:3px;rotate:-18deg}
+.gift-note__bow i:nth-child(2){right:3px;rotate:18deg}
+.gift-note__bow b{position:absolute;left:50%;top:14px;width:18px;height:18px;translate:-50% 0;border-radius:6px;background:radial-gradient(circle at 40% 35%,#e07a8d,#8c2f45);box-shadow:0 2px 3px #4a121f80}
+.gift-note__eyebrow{margin:0 0 1rem;text-align:center;color:#a5713f;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;animation:giftLine .7s ease-out .6s both}
+.gift-note__body p{margin:0 0 1rem;font-family:var(--font-display);font-size:1.22rem;line-height:1.5;color:#4a2c22;animation:giftLine .9s ease-out both;animation-delay:calc(.9s + var(--i) * .75s)}
+.gift-note__body p.gift-note__quote{position:relative;margin:1.3rem 0;padding:.9rem 1rem .9rem 1.2rem;border-left:3px solid #b84a5e;border-radius:0 10px 10px 0;background:#b84a5e14;color:#7a2639;font-style:italic;font-size:1.32rem;line-height:1.4}
+.gift-note__sign{margin:1.4rem 0 0;text-align:right;font-family:var(--font-display);font-style:italic;font-size:1.35rem;color:#8c2f45;animation:giftLine .9s ease-out both;animation-delay:calc(1.1s + var(--i) * .75s)}
+.gift-note__seal{position:absolute;left:50%;bottom:-18px;width:40px;height:40px;translate:-50% 0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 38% 32%,#d0566b,#8c2f45 65%,#6a1e30);box-shadow:0 3px 8px #0008,inset 0 -2px 4px #4a121f;color:#f6c9cf;animation:giftBow .6s cubic-bezier(.3,1.6,.5,1) calc(1.3s + var(--n) * .75s) both}
+.gift-note__seal svg{width:18px;height:18px;--hc:#f8d3d9}
+.gift-note + .chip{display:table;margin:2rem auto 0!important;text-align:center}
+@keyframes giftUnfold{from{opacity:0;transform:translateY(18px) scale(.94) rotate(-1.2deg)}to{opacity:1;transform:none}}
+@keyframes giftRibbon{from{transform:scaleX(0)}to{transform:none}}
+@keyframes giftBow{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+@keyframes giftLine{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.gift-note,.gift-note *{animation:none!important}}
+.rm .gift-note,.rm .gift-note *{animation:none!important}
+
+/* Cuál regalo es cuál: número, el siguiente y el que se está abriendo */
+.surprise__num{display:block;margin-bottom:.15rem;color:#e0b87c;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.surprise.is-locked .surprise__num{color:#bfae9a}
+.scene--surprises .surprise.is-next{border-color:#ffd99a;box-shadow:inset 0 1px #ffe9ca57,0 0 0 1px #ffd99a66,0 0 28px #f0b86a59;animation:giftNext 2.4s ease-in-out infinite}
+.surprise.is-next .surprise__state{background:#ffd99a;color:#4a2c18}
+.scene--surprises .surprise.is-current{border-color:#ff9fb1;background:linear-gradient(140deg,#7a3a4ae0,#3a242ce0);box-shadow:0 0 0 2px #ff9fb180,0 0 30px #e0607a66}
+.surprise.is-current .surprise__state{background:#ff9fb1;color:#4a1422}
+@keyframes giftNext{0%,100%{box-shadow:inset 0 1px #ffe9ca57,0 0 0 1px #ffd99a66,0 0 18px #f0b86a40}50%{box-shadow:inset 0 1px #ffe9ca57,0 0 0 1px #ffd99aaa,0 0 34px #f0b86a80}}
+.scene--surprises .chest-photo-action span{max-width:min(86vw,340px);overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.scene--surprises .surprise.is-next{animation:none}}
+.rm .scene--surprises .surprise.is-next{animation:none}
+
+/* Caja rosada que se abre como un libro */
+.giftbox{margin:1.4rem 0 .4rem;text-align:center;animation:giftLine .9s ease-out both;animation-delay:calc(.9s + var(--i) * .75s)}
+.giftbox__btn{display:block;margin:0 auto;padding:30px 24px 10px;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.giftbox__btn:focus-visible{outline:3px solid #b84a5e;outline-offset:2px;border-radius:14px}
+.giftbox__scene{position:relative;display:block;width:168px;height:168px;perspective:700px;transform-style:preserve-3d}
+.giftbox__scene::after{content:"";position:absolute;left:6%;right:6%;bottom:-14px;height:18px;border-radius:50%;background:radial-gradient(#5a2a2a66,transparent 70%);z-index:-1}
+.giftbox__inside{position:absolute;inset:0;display:grid;place-items:center;padding:14px;border-radius:8px;overflow:hidden;
+  background:radial-gradient(70% 70% at 50% 50%,#fff3f5,#f7c6d1 60%,#e79aae);box-shadow:inset 0 0 0 6px #f4b3c3,inset 0 0 26px #c9607c88}
+.giftbox__glow{position:absolute;inset:-30%;background:radial-gradient(circle,#fff8e0 0%,#ffe2b0aa 25%,transparent 55%);opacity:0;transform:scale(.4);transition:opacity .9s ease .9s,transform 1.2s ease .9s}
+.giftbox__msg{position:relative;font-family:var(--font-display);font-style:italic;font-size:1.28rem;line-height:1.25;color:#8c2f45;opacity:0;transform:translateY(8px);transition:opacity .8s ease 1.25s,transform .8s ease 1.25s;text-shadow:0 1px 0 #fff8}
+.giftbox__half{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.55,.05,.25,1) .35s}
+.giftbox__half--l{left:0;transform-origin:0 50%}
+.giftbox__half--r{right:0;transform-origin:100% 50%}
+.giftbox__face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.giftbox__face--out{background:
+    linear-gradient(180deg,transparent calc(50% - 11px),#c2405e calc(50% - 11px),#e0718b 50%,#c2405e calc(50% + 11px),transparent calc(50% + 11px)),
+    radial-gradient(120% 90% at 30% 15%,#ffd3de,#f4a3b8 45%,#e3849d);
+  box-shadow:inset 0 0 0 1px #ffffff55,inset 0 -10px 18px #b8506d55}
+.giftbox__half--l .giftbox__face--out{border-radius:8px 0 0 8px;background:
+    linear-gradient(90deg,transparent calc(100% - 11px),#c2405e calc(100% - 11px),#e0718b),
+    linear-gradient(180deg,transparent calc(50% - 11px),#c2405e calc(50% - 11px),#e0718b 50%,#c2405e calc(50% + 11px),transparent calc(50% + 11px)),
+    radial-gradient(120% 90% at 30% 15%,#ffd3de,#f4a3b8 45%,#e3849d)}
+.giftbox__half--r .giftbox__face--out{border-radius:0 8px 8px 0;background:
+    linear-gradient(90deg,#e0718b,#c2405e 11px,transparent 11px),
+    linear-gradient(180deg,transparent calc(50% - 11px),#c2405e calc(50% - 11px),#e0718b 50%,#c2405e calc(50% + 11px),transparent calc(50% + 11px)),
+    radial-gradient(120% 90% at 70% 15%,#ffd3de,#f4a3b8 45%,#e3849d)}
+.giftbox__half--l .giftbox__face--out::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:#8c2f4577}
+.giftbox__face--in{transform:rotateY(180deg);background:linear-gradient(90deg,#f8d2db,#f2b6c5);box-shadow:inset 0 0 0 5px #f6c1cf,inset 0 0 18px #c9607c66}
+.giftbox__half--l .giftbox__face--in{border-radius:0 8px 8px 0}
+.giftbox__half--r .giftbox__face--in{border-radius:8px 0 0 8px}
+.giftbox__bow{position:absolute;left:50%;top:-26px;width:96px;height:52px;translate:-50% 0;z-index:3;transition:transform .55s cubic-bezier(.5,-.3,.6,1),opacity .45s ease .1s}
+.giftbox__bow i{position:absolute;top:4px;width:44px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(60% 60% at 40% 35%,#ffc1cf,#ec7f9b 60%,#c9506f);box-shadow:inset 0 -4px 6px #a8385a88,0 3px 5px #8c2f4555}
+.giftbox__bow i:first-child{left:2px;rotate:-20deg}
+.giftbox__bow i:nth-child(2){right:2px;rotate:20deg}
+.giftbox__bow b{position:absolute;left:50%;top:14px;width:22px;height:22px;translate:-50% 0;border-radius:7px;background:radial-gradient(circle at 40% 35%,#ffd0db,#d9607f);box-shadow:0 2px 4px #8c2f4580}
+.giftbox__hint{margin:.75rem 0 0;color:#a5713f;font-size:.78rem;font-weight:700;letter-spacing:.08em}
+.giftbox:not(.is-open) .giftbox__scene{animation:giftWiggle 3.2s ease-in-out 5s infinite}
+.giftbox.is-open .giftbox__bow{transform:translateY(-46px) scale(.6) rotate(-12deg);opacity:0}
+.giftbox.is-open .giftbox__half--l{transform:rotateY(-155deg)}
+.giftbox.is-open .giftbox__half--r{transform:rotateY(155deg)}
+.giftbox.is-open .giftbox__glow{opacity:1;transform:scale(1)}
+.giftbox.is-open .giftbox__msg{opacity:1;transform:none}
+.giftbox.is-open .giftbox__scene{z-index:2}
+@keyframes giftWiggle{0%,82%,100%{transform:none}86%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}94%{transform:rotate(-2deg)}}
+.rm .giftbox *,.rm .giftbox{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.giftbox *,.giftbox{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+
+/* Semilla bloqueada (la rosa hasta el último tesoro) */
+.seed-packet.is-locked{opacity:.72;filter:grayscale(.55)}
+.seed-packet.is-locked img,.seed-packet.is-locked svg:not(.seed-packet__lock svg){opacity:.55}
+.seed-packet__lock{display:inline-flex;align-items:center;gap:.2rem;font-size:.6rem;font-weight:700;letter-spacing:.03em;color:#f3d29c}
+.seed-packet__lock svg{width:10px!important;height:10px!important;filter:none!important}
+@media(max-width:400px){
+  .giftbox__scene{width:150px;height:150px}
+  .giftbox.is-open .giftbox__half--l{transform:rotateY(-128deg)}
+  .giftbox.is-open .giftbox__half--r{transform:rotateY(128deg)}
+}
+.seed-packet.is-spotlight{z-index:2;animation:seedSpot 1.4s ease-in-out 3}
+@keyframes seedSpot{0%,100%{box-shadow:0 0 0 0 #ffd99a00}50%{box-shadow:0 0 0 4px #ffd99acc,0 0 30px 6px #ff8fa699;transform:translateY(-4px) scale(1.04)}}
+.rm .seed-packet.is-spotlight{animation:none;box-shadow:0 0 0 4px #ffd99acc}
+@media(prefers-reduced-motion:reduce){.seed-packet.is-spotlight{animation:none;box-shadow:0 0 0 4px #ffd99acc}}
+
+/* Osito que se asoma por arriba de la caja al abrirla */
+.giftbox__btn{padding-top:52px}
+.giftbox__bear{position:absolute;left:50%;top:-50px;width:72px;height:58px;translate:-50% 0;z-index:1;opacity:0;transform:translateY(34px) scale(.5);transform-origin:50% 100%;
+  transition:opacity .3s ease .95s,transform .7s cubic-bezier(.3,1.7,.5,1) .95s;pointer-events:none}
+.giftbox__bear svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px #7a3a4a55)}
+.giftbox.is-open .giftbox__bear{opacity:1;transform:none;animation:bearWave 2.6s ease-in-out 2.2s infinite}
+@keyframes bearWave{0%,100%{rotate:0deg}25%{rotate:-6deg}75%{rotate:6deg}}
+.giftbox:not(.is-open) .giftbox__bear{transition-delay:0s}
+.rose-pot-hint{margin:0;padding:.7rem .9rem;border:1px dashed #d39b8066;border-radius:14px;color:#f1cdbb;font-family:var(--font-display);font-style:italic;font-size:1rem}
+.rm .giftbox.is-open .giftbox__bear{animation:none}
+@media(prefers-reduced-motion:reduce){.giftbox.is-open .giftbox__bear{animation:none}}
+/* Osito rosado más pequeño, sentado en el borde de la caja con las patitas colgando */
+.giftbox__btn{padding-top:44px}
+.giftbox__bear{top:-41px;width:42px;height:49px;z-index:4;transform:translateY(16px) scale(.4);transform-origin:50% 100%}
+.giftbox__bear svg{filter:drop-shadow(0 2px 2px #b8506d55)}
+.giftbox.is-open .giftbox__bear{transform:none;animation:bearSway 3s ease-in-out 2.2s infinite}
+@keyframes bearSway{0%,100%{rotate:0deg}30%{rotate:-5deg}70%{rotate:5deg}}
+@media(max-width:400px){.giftbox__bear{top:-40px;width:38px;height:44px}}
