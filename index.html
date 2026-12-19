@@ -2340,6 +2340,17 @@ const guard = (() => { const busy = new Set(); return (key, ms = 450) => { if (b
 /* ==========================================================================
    4. ESTADO LOCAL (localStorage con versión; funciona aunque falle)
    ========================================================================== */
+/* Safari lanza IndexSizeError si un degradado radial recibe un radio negativo (Chrome no).
+   Pasa al medir un lienzo que todavía no tiene tamaño; se ajusta a 0 para que nada se detenga. */
+(() => {
+  const P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+  if (!P || P.__safeRadial) return;
+  const orig = P.createRadialGradient; const fix = (v) => (Number.isFinite(v) ? v : 0);
+  P.createRadialGradient = function (x0, y0, r0, x1, y1, r1) {
+    return orig.call(this, fix(x0), fix(y0), Math.max(0, fix(r0)), fix(x1), fix(y1), Math.max(0, fix(r1)));
+  };
+  P.__safeRadial = true;
+})();
 /* Reinicio total: borra todo lo guardado por la página en este navegador (progreso, ajustes y álbum con fotos)
    y vuelve a empezar desde la bienvenida, como la primera vez. */
 const FullReset = {
