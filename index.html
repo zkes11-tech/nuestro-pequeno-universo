@@ -2006,7 +2006,7 @@ const CONFIG = {
     { id: 'letter-cant-sleep', title: 'Para cuando no puedas dormir', unlock: null,
       // ✏️ texto de ejemplo
       body: 'Mi amor:\n\n¿Otra vez despierta? Ven, quédate aquí un ratito.\n\nAcomódate, suelta los hombros, respira hondo… y suelta el aire despacio. Una vez más.\n\nPiensa en algo bonito: un lugar tranquilo, una canción suave, mi voz diciéndote buenas noches.\n\nNo tienes que resolver nada ahora. Solo descansar. Mañana te estaré esperando.\n\nDuerme bonito, mi niña.' },
-    { id: 'letter-things-i-love', title: 'Las cosas que amo de ti', unlock: null,
+    { id: 'letter-things-i-love', title: 'Las cosas que amo de ti', unlock: { date: '2027-01-01T00:00:00-05:00' },
       body: 'Danna:',
       // Añade más motivos a esta lista cuando quieras.
       items: [
@@ -2018,7 +2018,7 @@ const CONFIG = {
         { title: 'Todo lo que eres', text: 'Amo cada parte de ti, tu rostro, tu personalidad y tu cuerpo. Cuanto más te miro y te conozco, más razones encuentro para querer estar a tu lado.' }
       ],
       closing: 'Y podría seguir. Esta lista no tiene final, solo se va haciendo más larga.' },
-    { id: 'letter-future', title: 'Lo que imagino para nuestro futuro', unlock: null,
+    { id: 'letter-future', title: 'Lo que imagino para nuestro futuro', unlock: { date: '2027-01-01T00:00:00-05:00' },
       body: 'Amor mío:\n\nCuando pienso en el futuro, no imagino una vida perfecta. Te imagino a ti, a mi lado.\n\nNos imagino aprendiendo cosas nuevas juntos, riéndonos de tonterías, acompañándonos en lo difícil y celebrando lo bonito. Al comenzar este nuevo año, no sabes cuántas ganas tengo de empezar también el siguiente contigo. Y sé que, cuando este año termine, voy a sentir lo mismo: querer seguir sumando años a tu lado.\n\nNo sé todo lo que vendrá, pero sí sé con quién quiero descubrirlo.' },
     // Cartas que se ganan en juegos o en el cofre (también se pueden leer luego aquí)
     { id: 'letter-reward-catch', title: 'Una carta atrapada al vuelo', unlock: { reward: 'reward-catch' },
@@ -2098,8 +2098,8 @@ const CONFIG = {
     { id: 'speedometer', title: 'Speedometer', artist: 'Post Malone', spotifyId: '5oJw81e2Tzr2rC0lHXnDPb', cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/60/6a/bc/606abcfb-9b0e-f7fe-e1b8-0d37091f29d1/23UMGIM50188.rgb.jpg/600x600bb.jpg' },
     { id: 'heavenly', title: 'Heavenly', artist: 'Cigarettes After Sex', spotifyId: '0M6TLjxixptslrmQpWbRoR', cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a2/1e/b4/a21eb48e-05ac-ace3-00f5-c1cb53e74e58/720841217305_Cover.jpg/600x600bb.jpg' },
     { id: 'perfumito-nuevo', title: 'PERFuMITO NUEVO', artist: 'Bad Bunny y RaiNao', spotifyId: '1Q9Efnm5csdCMFynISxL2x', cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/5e/7e/905e7ed5-a8fa-a8f3-cd06-0028fdf3afaa/199066342442.jpg/600x600bb.jpg' },
-    { id: 'la-graciosa', title: 'LA GRACIOSA', artist: 'Quevedo y Elvis Crespo', spotifyId: '0TJYJrUDKQ1btt4g0Xwklw', cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e6/2c/a4/e62ca4e7-d600-3965-5f66-77738458fc59/8718521179540.jpg/600x600bb.jpg' },
-    { id: 'media-luna', title: 'MEDIA LUNA', artist: 'Mora', spotifyId: '7h3mCPlHYCPuSG93s7M3Xt', cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/e3/6d/ffe36d58-d153-826d-4f7f-7ba38e81c75a/197189639050.jpg/600x600bb.jpg' }
+    { id: 'la-graciosa', unlockAt: '2027-01-01T00:00:00-05:00', title: 'LA GRACIOSA', artist: 'Quevedo y Elvis Crespo', spotifyId: '0TJYJrUDKQ1btt4g0Xwklw', cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e6/2c/a4/e62ca4e7-d600-3965-5f66-77738458fc59/8718521179540.jpg/600x600bb.jpg' },
+    { id: 'media-luna', unlockAt: '2027-01-01T00:00:00-05:00', title: 'MEDIA LUNA', artist: 'Mora', spotifyId: '7h3mCPlHYCPuSG93s7M3Xt', cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/e3/6d/ffe36d58-d153-826d-4f7f-7ba38e81c75a/197189639050.jpg/600x600bb.jpg' }
   ],
 
   /* --- RECUERDOS ----------------------------------------------------------
@@ -2150,7 +2150,7 @@ const CONFIG = {
       // ✏️ Separa párrafos con \n\n. Un párrafo que empieza con "> " se muestra como frase destacada.
       body: 'Si encontraste este cofre, ya descubriste que este jardín tiene secretos.\n\n> A veces lo de menos es el regalo, el dinero o cualquier otra cosa.\n\nLo que más me gusta es ver cómo te gustan las cosas. Eso me hace tan feliz que, apenas te doy un regalo, ya estoy pensando cuál será el próximo.\n\nPor eso iré dejando aquí sorpresas de vez en cuando. Vuelve a mirar, {apodo}.' },
     { id: 'surprise-christmas', title: 'Navidad', unlockAt: null, type: 'letter', letterId: 'letter-christmas' },
-    { id: 'surprise-new-year', title: 'Año Nuevo', unlockAt: null /* TEMPORAL: volver a '2027-01-01T00:00:00-05:00' */, type: 'text',
+    { id: 'surprise-new-year', title: 'Año Nuevo', unlockAt: '2027-01-01T00:00:00-05:00', type: 'text',
       unlocksFlower: 'rose',                     // al abrirla se desbloquea la rosa del invernadero
       boxMessage: 'Lo verás cuando llegues…',    // ✏️ mensaje dentro de la caja
       // ✏️ texto de Santiago. La línea [[caja]] muestra la caja rosada que se abre.
@@ -3563,6 +3563,14 @@ registerScene('letters', {
   render() {
     const grid = slot('letters-grid'); const list = CONFIG.letters.filter(Letters.available);
     const rots = [-2.5, 2, -1.2, 2.8, -2, 1.4, -2.8, 1.8];
+    // Cartas con fecha: se ven selladas con su fecha, pero no se abren hasta ese día.
+    const dated = CONFIG.letters.filter((l) => !Letters.available(l) && l.unlock && l.unlock.date);
+    const lockedEnv = (l, i) => h('button', { class: 'envelope is-dated', type: 'button', 'aria-disabled': 'true', style: { '--rot': rots[(list.length + i) % rots.length] + 'deg' },
+      'aria-label': `${personalize(l.title)}: se abre el ${humanDate(l.unlock.date, false)}`,
+      onclick: () => { Sound.sfx('soft'); toast(`Esta carta se abre el ${humanDate(l.unlock.date, false)}.`); } },
+      h('span', { class: 'env-body', 'aria-hidden': 'true' }, h('span', { class: 'env-seal' }, icon('i-lock'))),
+      h('span', { class: 'env-title', 'aria-hidden': 'true', text: personalize(l.title) }),
+      h('span', { class: 'env-meta', 'aria-hidden': 'true' }, h('span', { class: 'chip chip--muted', text: `Se abre el ${new Date(l.unlock.date).toLocaleDateString('es', { day: 'numeric', month: 'long' })}` })));
     grid.replaceChildren(...list.map((l, i) => {
       const read = !!S.lettersRead[l.id];
       return h('button', { class: 'envelope' + (read ? ' is-read' : ''), type: 'button', style: { '--rot': rots[i % rots.length] + 'deg' },
@@ -3571,11 +3579,11 @@ registerScene('letters', {
         h('span', { class: 'env-body', 'aria-hidden': 'true' }, h('span', { class: 'env-seal' }, icon('s-seal'))),
         h('span', { class: 'env-title', 'aria-hidden': 'true', text: personalize(l.title) }),
         h('span', { class: 'env-meta', 'aria-hidden': 'true' }, h('span', { class: read ? 'chip chip--muted' : 'chip chip--rose', text: read ? 'Leída' : 'Sin abrir' })));
-    }));
-    const hidden = CONFIG.letters.length - list.length; const note = slot('letters-note');
+    }), ...dated.map(lockedEnv));
+    const hidden = CONFIG.letters.length - list.length - dated.length; const note = slot('letters-note');
     note.hidden = hidden <= 0;
     note.textContent = hidden === 1 ? 'Hay un sobre más escondido en algún lugar del jardín…' : `Hay ${hidden} sobres más escondidos en algún lugar del jardín…`;
-    if (!list.length) grid.replaceChildren(h('p', { class: 'empty-note center', style: { 'grid-column': '1 / -1' }, text: 'Pronto habrá cartas aquí.' }));
+    if (!list.length && !dated.length) grid.replaceChildren(h('p', { class: 'empty-note center', style: { 'grid-column': '1 / -1' }, text: 'Pronto habrá cartas aquí.' }));
   }
 });
 
@@ -4157,8 +4165,10 @@ registerScene('radio', {
     this.ded.hidden = !this.ded.textContent;
     this.sync();
   },
+  dateLocked(song) { return !!(song && song.unlockAt && Date.now() < Date.parse(song.unlockAt)); },
   openCard(i) {
     if (i >= (S.radioUnlocked || 1) || this.revealing) return;
+    if (this.dateLocked(CONFIG.songs[i])) { toast(`Esta carta se abre el ${humanDate(CONFIG.songs[i].unlockAt, false)}.`); return; }
     this.selected = i;
     this.buildAdvent();
     slot('radio-player')?.scrollIntoView({ behavior: Motion.reduced ? 'auto' : 'smooth', block: 'start' });
@@ -4219,20 +4229,22 @@ registerScene('radio', {
       h('p', { class: 'advent-kicker', text: 'Una canción a la vez' }),
       h('p', { text: `Carta ${unlocked} de ${songs.length}. Abre la carta, escucha la canción en Spotify y vuelve para descubrirla aquí.` }));
     const cards = h('div', { class: 'advent-cards', 'aria-label': 'Cartas de canciones' }, songs.map((song, i) => {
-      const locked = i >= unlocked;
+      const dated = this.dateLocked(song);
+      const locked = i >= unlocked || dated;
       const opened = !!S.radioOpened[song.id] && !!S.radioVisited[song.id] && S.radioPending !== song.id;
-      const label = locked ? `Carta ${i + 1}, bloqueada` : opened ? `Carta ${i + 1}: ${song.title}` : `Carta sorpresa ${i + 1}`;
-      return h('button', { type: 'button', class: 'advent-card' + (locked ? ' is-locked' : '') + (opened ? ' is-opened' : '') + (opened && i === this.selected ? ' is-selected' : ''),
+      const label = dated ? `Carta ${i + 1}, se abre el ${humanDate(song.unlockAt, false)}` : locked ? `Carta ${i + 1}, bloqueada` : opened ? `Carta ${i + 1}: ${song.title}` : `Carta sorpresa ${i + 1}`;
+      return h('button', { type: 'button', class: 'advent-card' + (locked ? ' is-locked' : '') + (dated ? ' is-dated' : '') + (opened ? ' is-opened' : '') + (opened && i === this.selected ? ' is-selected' : ''),
         'data-radio-card': i, 'aria-label': label, disabled: locked, onclick: () => this.openCard(i) },
         h('span', { class: 'advent-card__inner' },
           h('span', { class: 'advent-card__front', 'aria-hidden': 'true' },
-            h('span', { class: 'advent-card__star', text: '✦' }), h('span', { class: 'advent-card__number', text: String(i + 1).padStart(2, '0') })),
+            h('span', { class: 'advent-card__star', text: '✦' }), h('span', { class: 'advent-card__number', text: String(i + 1).padStart(2, '0') }),
+            dated ? h('span', { class: 'advent-card__date', text: '1 ene' }) : null),
           opened ? h('span', { class: 'advent-card__back', 'aria-hidden': 'true' },
             song.cover ? h('img', { src: song.cover, alt: '' }) : h('span', { class: 'advent-cover-placeholder', text: '♫' }),
             h('span', { text: song.title })) : null));
     }));
     const i = this.selected;
-    const song = i != null && i < unlocked ? songs[i] : null;
+    const song = i != null && i < unlocked && !this.dateLocked(songs[i]) ? songs[i] : null;
     const opened = song && !!S.radioOpened[song.id] && !!S.radioVisited[song.id] && S.radioPending !== song.id;
     body.replaceChildren(song ? opened ? this.playerCard(song, i) : this.mysteryCard(song, i) : intro, cards);
     slot('turntable').hidden = !!song;
@@ -4260,6 +4272,7 @@ registerScene('radio', {
         h('p', { text: CONFIG.radioMessages[song.id] || '' })),
       h('a', { class: 'advent-replay', href: `https://open.spotify.com/track/${song.spotifyId}`,
         target: '_blank', rel: 'noopener noreferrer', text: 'Volver a escuchar en Spotify ↗' }),
+      i + 1 < CONFIG.songs.length && this.dateLocked(CONFIG.songs[i + 1]) ? h('p', { class: 'advent-complete', text: `La siguiente carta se abre el ${humanDate(CONFIG.songs[i + 1].unlockAt, false)} ♡` }) :
       i + 1 < CONFIG.songs.length ? h('button', { type: 'button', class: 'btn btn--rose advent-continue', onclick: () => this.continueCard(), text: 'Continuar a la siguiente carta' }) :
         h('p', { class: 'advent-complete', text: 'Llegaste al final de nuestra colección ♡' }));
   },

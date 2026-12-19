@@ -67,3 +67,6 @@
 }
 @media(prefers-reduced-motion:reduce){.advent-card__inner,.advent-card.is-revealing,.advent-card.is-revealing .advent-card__inner,.advent-mystery,.advent-mystery::before,.advent-mystery__seal,.advent-mystery__seal::after,.advent-mystery__star,.advent-mystery .advent-player__count,.advent-mystery h2,.advent-mystery>p:not(.advent-player__count),.advent-mystery .advent-spotify-link{animation:none;transition:none}}
 .rm .advent-card__inner,.rm .advent-card.is-revealing,.rm .advent-card.is-revealing .advent-card__inner,.rm .advent-mystery,.rm .advent-mystery::before,.rm .advent-mystery__seal,.rm .advent-mystery__seal::after,.rm .advent-mystery__star,.rm .advent-mystery .advent-player__count,.rm .advent-mystery h2,.rm .advent-mystery>p:not(.advent-player__count),.rm .advent-mystery .advent-spotify-link{animation:none;transition:none}
+/* Cartas con fecha (se abren el 1 de enero) */
+.advent-card.is-dated{opacity:.8}
+.advent-card__date{position:absolute;left:50%;bottom:8%;translate:-50% 0;padding:.15rem .45rem;border-radius:999px;background:#1d141fcc;border:1px solid #e8c48a80;color:#f6dca8;font-size:.62rem;font-weight:700;letter-spacing:.06em;white-space:nowrap}

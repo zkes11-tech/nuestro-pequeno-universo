@@ -182,3 +182,6 @@
 .giftbox.is-open .giftbox__bear{transform:none;animation:bearSway 3s ease-in-out 2.2s infinite}
 @keyframes bearSway{0%,100%{rotate:0deg}30%{rotate:-5deg}70%{rotate:5deg}}
 @media(max-width:400px){.giftbox__bear{top:-40px;width:38px;height:44px}}
+/* Cartas selladas hasta su fecha */
+.envelope.is-dated{opacity:.82;filter:saturate(.6)}
+.envelope.is-dated .env-seal svg{width:18px;height:18px}
