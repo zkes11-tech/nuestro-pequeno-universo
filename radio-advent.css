@@ -70,3 +70,6 @@
 /* Cartas con fecha (se abren el 1 de enero) */
 .advent-card.is-dated{opacity:.8}
 .advent-card__date{position:absolute;left:50%;bottom:8%;translate:-50% 0;padding:.15rem .45rem;border-radius:999px;background:#1d141fcc;border:1px solid #e8c48a80;color:#f6dca8;font-size:.62rem;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.advent-lock-note{margin:1.1rem auto .4rem;max-width:34ch;padding:.75rem 1rem;border:1px solid #e8c48a66;border-radius:16px;background:#1d141fcc;text-align:center;color:#f2d7a8}
+.advent-lock-note p{margin:0 0 .3rem;font-family:var(--font-display);font-size:1.1rem}
+.advent-lock-note .live-countdown{font-size:.95rem;font-variant-numeric:tabular-nums;font-weight:700;color:#f6d79f}

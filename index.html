@@ -2330,10 +2330,30 @@ function humanDate(iso, withTime) {
 function countdown(ms) {
   const s = Math.max(0, Math.floor(ms / 1000));
   const d = Math.floor(s / 86400), hh = Math.floor((s % 86400) / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
-  if (d > 0) return `Faltan ${d} ${d === 1 ? 'día' : 'días'} y ${hh} h`;
-  if (hh > 0) return `Faltan ${hh} h ${mm} min`;
-  return `Faltan ${mm} min ${String(ss).padStart(2, '0')} s`;
+  const p2 = (n) => String(n).padStart(2, '0');
+  if (d > 0) return `Faltan ${d} ${d === 1 ? 'día' : 'días'} ${p2(hh)} h ${p2(mm)} min ${p2(ss)} s`;
+  if (hh > 0) return `Faltan ${hh} h ${p2(mm)} min ${p2(ss)} s`;
+  return `Faltan ${mm} min ${p2(ss)} s`;
 }
+/** "1 de enero" */
+function unlockDay(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('es', { day: 'numeric', month: 'long' }); }
+/** Contador en vivo: cualquier elemento con data-countdown-to="ISO" se actualiza cada segundo.
+    Al llegar la hora, la escena visible se vuelve a dibujar para mostrar lo desbloqueado. */
+const LiveCountdown = {
+  timer: 0,
+  el(iso, cls = 'live-countdown') { const t = Date.parse(iso); return h('span', { class: cls, 'data-countdown-to': iso, 'aria-live': 'off', text: countdown(t - Date.now()) }); },
+  start() {
+    if (this.timer) return;
+    this.timer = setInterval(() => {
+      let reached = false;
+      document.querySelectorAll('[data-countdown-to]').forEach((e) => {
+        const left = Date.parse(e.dataset.countdownTo) - Date.now();
+        if (left <= 0) reached = true; else e.textContent = countdown(left);
+      });
+      if (reached) { const sc = SCENES[Router.current]; if (sc && sc.onUnlock) sc.onUnlock(); }
+    }, 1000);
+  }
+};
 /** Evita activaciones dobles (doble toque) en acciones que cambian el estado. */
 const guard = (() => { const busy = new Set(); return (key, ms = 450) => { if (busy.has(key)) return false; busy.add(key); setTimeout(() => busy.delete(key), ms); return true; }; })();
 
@@ -3560,6 +3580,7 @@ registerScene('garden', {
 registerScene('letters', {
   sky: { stars: false, motes: false },
   enter() { this.render(); },
+  onUnlock() { this.render(); },
   render() {
     const grid = slot('letters-grid'); const list = CONFIG.letters.filter(Letters.available);
     const rots = [-2.5, 2, -1.2, 2.8, -2, 1.4, -2.8, 1.8];
@@ -3567,10 +3588,10 @@ registerScene('letters', {
     const dated = CONFIG.letters.filter((l) => !Letters.available(l) && l.unlock && l.unlock.date);
     const lockedEnv = (l, i) => h('button', { class: 'envelope is-dated', type: 'button', 'aria-disabled': 'true', style: { '--rot': rots[(list.length + i) % rots.length] + 'deg' },
       'aria-label': `${personalize(l.title)}: se abre el ${humanDate(l.unlock.date, false)}`,
-      onclick: () => { Sound.sfx('soft'); toast(`Esta carta se abre el ${humanDate(l.unlock.date, false)}.`); } },
+      onclick: () => { Sound.sfx('soft'); toast(`Se desbloquea el ${unlockDay(l.unlock.date)}. ${countdown(Date.parse(l.unlock.date) - Date.now())}.`); } },
       h('span', { class: 'env-body', 'aria-hidden': 'true' }, h('span', { class: 'env-seal' }, icon('i-lock'))),
       h('span', { class: 'env-title', 'aria-hidden': 'true', text: personalize(l.title) }),
-      h('span', { class: 'env-meta', 'aria-hidden': 'true' }, h('span', { class: 'chip chip--muted', text: `Se abre el ${new Date(l.unlock.date).toLocaleDateString('es', { day: 'numeric', month: 'long' })}` })));
+      h('span', { class: 'env-meta env-meta--dated', 'aria-hidden': 'true' }, h('span', { class: 'chip chip--muted', text: `Se desbloquea el ${unlockDay(l.unlock.date)}` }), LiveCountdown.el(l.unlock.date)));
     grid.replaceChildren(...list.map((l, i) => {
       const read = !!S.lettersRead[l.id];
       return h('button', { class: 'envelope' + (read ? ' is-read' : ''), type: 'button', style: { '--rot': rots[i % rots.length] + 'deg' },
@@ -3792,6 +3813,7 @@ registerScene('flowers', {
     }, wait(700));
   },
   leave() { clearInterval(this.timer); this.timer = 0; clearTimeout(this.focusT); },
+  onUnlock() { this.renderSeeds(); },
   tick() {
     clearInterval(this.timer);
     const growing = () => S.pots.some((p) => p && !p.done);
@@ -3813,6 +3835,13 @@ registerScene('flowers', {
         onclick: (e) => { Flowers.selected = sp.id; if (isNew) { S.seenSpecies[sp.id] = 1; Store.save(); } Sound.sfx('tap'); this.renderSeeds(); this.renderPots(); } },
         Flowers.head(sp.id), h('span', { text: sp.name }));
     }));
+    // Aviso con contador para la rosa (u otra flor) que espera al último tesoro.
+    const waiting = list.find((sp) => !Flowers.unlocked(sp) && sp.unlockSurprise);
+    const sur = waiting && CONFIG.surprises.find((x) => x.id === waiting.unlockSurprise);
+    row.parentElement.querySelector('.seed-lock-note')?.remove();
+    if (sur) row.after(h('p', { class: 'seed-lock-note' }, Surprises.isReady(sur)
+      ? `La ${waiting.name.toLowerCase()} ya te espera: abre el último tesoro en el cofre para desbloquearla.`
+      : `La ${waiting.name.toLowerCase()} se desbloquea con el último tesoro, el ${unlockDay(sur.unlockAt)}. `, Surprises.isReady(sur) ? null : LiveCountdown.el(sur.unlockAt)));
     const hint = slot('seed-hint'); const sp = Flowers.selected && Flowers.species(Flowers.selected);
     hint.textContent = sp ? `${sp.name} elegida` : 'Elige una';
   },
@@ -4106,6 +4135,7 @@ const Bouquet = {
    17. ESCENA · RADIO
    ========================================================================== */
 registerScene('radio', {
+  onUnlock() { if (!this.revealing) this.buildAdvent(); },
   sky: { stars: false, motes: false }, unsub: null, dragging: false, selected: null, revealing: false,
   enter() {
     this.build();
@@ -4168,7 +4198,7 @@ registerScene('radio', {
   dateLocked(song) { return !!(song && song.unlockAt && Date.now() < Date.parse(song.unlockAt)); },
   openCard(i) {
     if (i >= (S.radioUnlocked || 1) || this.revealing) return;
-    if (this.dateLocked(CONFIG.songs[i])) { toast(`Esta carta se abre el ${humanDate(CONFIG.songs[i].unlockAt, false)}.`); return; }
+    if (this.dateLocked(CONFIG.songs[i])) { const at = CONFIG.songs[i].unlockAt; toast(`Se desbloquea el ${unlockDay(at)}. ${countdown(Date.parse(at) - Date.now())}.`); return; }
     this.selected = i;
     this.buildAdvent();
     slot('radio-player')?.scrollIntoView({ behavior: Motion.reduced ? 'auto' : 'smooth', block: 'start' });
@@ -4246,7 +4276,11 @@ registerScene('radio', {
     const i = this.selected;
     const song = i != null && i < unlocked && !this.dateLocked(songs[i]) ? songs[i] : null;
     const opened = song && !!S.radioOpened[song.id] && !!S.radioVisited[song.id] && S.radioPending !== song.id;
-    body.replaceChildren(song ? opened ? this.playerCard(song, i) : this.mysteryCard(song, i) : intro, cards);
+    const datedSongs = songs.map((sg, k) => [sg, k]).filter(([sg]) => this.dateLocked(sg));
+    const lockNote = datedSongs.length ? h('div', { class: 'advent-lock-note' },
+      h('p', { text: `${datedSongs.length > 1 ? 'Las cartas' : 'La carta'} ${datedSongs.map(([, k]) => k + 1).join(' y ')} se desbloquean el ${unlockDay(datedSongs[0][0].unlockAt)}` }),
+      LiveCountdown.el(datedSongs[0][0].unlockAt)) : null;
+    body.replaceChildren(song ? opened ? this.playerCard(song, i) : this.mysteryCard(song, i) : intro, cards, ...(lockNote ? [lockNote] : []));
     slot('turntable').hidden = !!song;
     slot('turntable').classList.remove('is-playing');
   },
@@ -4272,7 +4306,7 @@ registerScene('radio', {
         h('p', { text: CONFIG.radioMessages[song.id] || '' })),
       h('a', { class: 'advent-replay', href: `https://open.spotify.com/track/${song.spotifyId}`,
         target: '_blank', rel: 'noopener noreferrer', text: 'Volver a escuchar en Spotify ↗' }),
-      i + 1 < CONFIG.songs.length && this.dateLocked(CONFIG.songs[i + 1]) ? h('p', { class: 'advent-complete', text: `La siguiente carta se abre el ${humanDate(CONFIG.songs[i + 1].unlockAt, false)} ♡` }) :
+      i + 1 < CONFIG.songs.length && this.dateLocked(CONFIG.songs[i + 1]) ? h('div', { class: 'advent-lock-note' }, h('p', { text: `La siguiente carta se desbloquea el ${unlockDay(CONFIG.songs[i + 1].unlockAt)} ♡` }), LiveCountdown.el(CONFIG.songs[i + 1].unlockAt)) :
       i + 1 < CONFIG.songs.length ? h('button', { type: 'button', class: 'btn btn--rose advent-continue', onclick: () => this.continueCard(), text: 'Continuar a la siguiente carta' }) :
         h('p', { class: 'advent-complete', text: 'Llegaste al final de nuestra colección ♡' }));
   },
@@ -4685,7 +4719,7 @@ registerScene('surprises', {
   },
   subtitle(s, ready, opened) {
     if (ready) return opened ? 'Puedes verla otra vez' : 'Disponible para ti';
-    return `Se abre el ${humanDate(s.unlockAt, false)}`;
+    return `Se desbloquea el ${unlockDay(s.unlockAt)}`;
   },
   updateCountdowns() {
     let changed = false;
@@ -5920,7 +5954,7 @@ function init() {
   document.title = CONFIG.appTitle;
   Sky.init(); Motion.init(); Motion.apply(); Sound.init(); Music.init(); Sheet.init(); LetterViewer.init(); Painter.init();
   Object.values(SCENES).forEach((m) => { if (m.init) { try { m.init(); } catch (e) { console.error(e); } } });
-  updateSoundButtons();
+  updateSoundButtons(); LiveCountdown.start();
   // El navegador solo deja sonar el audio tras un gesto: con el sonido activado (por defecto), arranca en el primer toque.
   const unlock = () => { ['pointerdown', 'touchend', 'click', 'keydown'].forEach((ev) => document.removeEventListener(ev, unlock, true));
     if (S.settings.ambient || S.settings.sfx) { Sound.ensure(); if (S.settings.ambient) Sound.startAmbient(); } };

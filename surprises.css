@@ -185,3 +185,12 @@
 /* Cartas selladas hasta su fecha */
 .envelope.is-dated{opacity:.82;filter:saturate(.6)}
 .envelope.is-dated .env-seal svg{width:18px;height:18px}
+
+/* Contadores exactos hasta el desbloqueo */
+.live-countdown{display:inline-block;font-variant-numeric:tabular-nums;font-weight:700;color:#f6d79f;letter-spacing:.01em}
+.env-meta--dated{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.env-meta--dated .live-countdown{font-size:.7rem;text-align:center;line-height:1.25;max-width:16ch}
+.seed-lock-note{margin:.7rem 0 0;padding:.6rem .8rem;border:1px dashed #e8c48a66;border-radius:14px;background:#1d141fb3;color:#f1dcc0;font-size:.85rem;line-height:1.45;text-align:center}
+.seed-lock-note .live-countdown{display:block;margin-top:.2rem;font-size:.95rem}
+.scene--surprises .surprise__timer{font-size:.74rem}
+.env-meta--dated .chip{white-space:normal;text-wrap:balance;line-height:1.25;text-align:center;max-width:100%;border-radius:12px;padding:.3rem .65rem;font-size:.68rem}
