@@ -2172,7 +2172,7 @@ const CONFIG = {
     'reward-catch':  { title: 'Una carta atrapada al vuelo', type: 'letter', letterId: 'letter-reward-catch' },
     'reward-maze':   { title: 'Un mensaje del laberinto', type: 'message', textFrom: 'maze' },
     'reward-memory': { title: 'Un mensaje de memoria', type: 'message', textFrom: 'memory' },
-    'reward-garden': { title: 'Semilla de Flor de luna', type: 'species', species: 'moonflower', text: 'Desbloqueaste la Flor de luna. Ya puedes plantarla en el invernadero.' },
+    'reward-garden': { title: 'Semilla de Flor de luna', type: 'species', species: 'moonflower', text: 'Desbloqueaste una nueva flor para plantar en el invernadero: la Flor de luna. Más tarde, si quieres, pasa a mirarla.' },
     'reward-quiz':   { title: 'Un mensaje del quiz', type: 'message', text: 'Me conoces muy bien. Y yo quiero seguir conociéndote toda la vida.' } // ✏️
   },
 
@@ -4968,9 +4968,8 @@ registerScene('game', {
     if (res.win && rewardText) {
       parts.push(h('div', { class: 'reward' }, isNew ? h('span', { class: 'eyebrow', style: { display: 'block', 'margin-bottom': '.4rem', 'font-style': 'normal' }, text: 'Regalo desbloqueado' }) : null, rewardText));
       const r = CONFIG.rewards[this.def.reward];
-      if (r && (r.type === 'letter' || r.type === 'species')) parts.push(h('button', { class: 'btn btn--rose', type: 'button', text: r.type === 'letter' ? 'Leer la carta' : 'Ver en el invernadero', onclick: () => {
-        if (r.type === 'letter') Rewards.open(this.def.reward); else Router.go('flowers');
-      } }));
+      // Sin botón al invernadero: solo el aviso, para no sacarla del juego.
+      if (r && r.type === 'letter') parts.push(h('button', { class: 'btn btn--rose', type: 'button', text: 'Leer la carta', onclick: () => Rewards.open(this.def.reward) }));
     }
     if (res.win && isNew && this.id !== 'maze' && gameUnlocked('maze')) {
       parts.push(h('div', { class: 'reward', text: '¡Completaste todos los juegos! El capítulo final está desbloqueado.' }),
