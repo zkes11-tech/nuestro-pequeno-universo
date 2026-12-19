@@ -2340,6 +2340,22 @@ const guard = (() => { const busy = new Set(); return (key, ms = 450) => { if (b
 /* ==========================================================================
    4. ESTADO LOCAL (localStorage con versión; funciona aunque falle)
    ========================================================================== */
+/* Reinicio total: borra todo lo guardado por la página en este navegador (progreso, ajustes y álbum con fotos)
+   y vuelve a empezar desde la bienvenida, como la primera vez. */
+const FullReset = {
+  keyMatch: (k) => /^(ourUniverse|danna)\./.test(k),
+  run() {
+    try { Object.keys(localStorage).filter(this.keyMatch).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+    const done = () => location.replace(location.pathname + location.search);
+    try {
+      const req = indexedDB.deleteDatabase('danna.personal-album.v1');
+      req.onsuccess = req.onerror = done;
+      req.onblocked = () => setTimeout(done, 300);   // al recargar se cierra la conexión y termina de borrarse
+      setTimeout(done, 2500);
+    } catch (e) { done(); }
+  }
+};
 const Store = (() => {
   const KEY = DEMO ? 'ourUniverse.mobile.v1.demo' : 'ourUniverse.mobile.v1';
   let available = true;
@@ -4727,9 +4743,10 @@ function openSettings() {
   const resetBox = h('div');
   const askReset = () => {
     resetBox.replaceChildren(h('div', { class: 'panel', style: { padding: '1rem', 'margin-top': '.8rem' } },
-      h('p', { text: 'Esto borra solo el progreso guardado en este teléfono: cartas leídas, flores, recompensas y sorpresas abiertas. El contenido del jardín no se pierde.' }),
+      h('p', { text: 'Esto borra todo lo guardado en este teléfono: cartas leídas, flores y ramos, juegos y recompensas, sorpresas abiertas, cartas musicales, tu álbum de recuerdos con sus fotos y los ajustes.' }),
+      h('p', { class: 'muted', style: { 'margin-top': '.5rem', 'font-size': '.9rem' }, text: 'La página volverá a empezar desde la bienvenida, como la primera vez. Esto no se puede deshacer.' }),
       h('div', { class: 'btn-row', style: { 'margin-top': '.9rem' } },
-        h('button', { class: 'btn btn--small btn--rose', type: 'button', text: 'Sí, reiniciar', onclick: () => { Store.reset(); Sheet.close(); toast('Progreso reiniciado.'); Router.replace('garden'); SCENES.garden.enter(); } }),
+        h('button', { class: 'btn btn--small btn--rose', type: 'button', text: 'Sí, borrar todo', onclick: (e) => { e.currentTarget.disabled = true; Sound.stopAmbient(); FullReset.run(); } }),
         h('button', { class: 'btn btn--small btn--ghost', type: 'button', text: 'Cancelar', onclick: () => resetBox.replaceChildren() }))));
   };
   Sheet.open({ title: 'Ajustes', body: [
