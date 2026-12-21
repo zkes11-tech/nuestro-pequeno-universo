@@ -1,8 +1,5 @@
 .scene--radio.radio-advent .radio-wrap{max-width:560px;padding-bottom:calc(var(--safe-b) + 3rem)}
 .scene--radio.radio-advent .turntable{width:min(54vw,190px);margin-bottom:.7rem}
-.scene--radio.radio-advent .radio-hero-notes{max-width:min(100%,560px);margin:.85rem auto 0;padding:.75rem .9rem;border:1px solid #d1a67280;border-radius:15px;background:#251a30d9;box-shadow:0 8px 24px #1008176b}
-.scene--radio.radio-advent .radio-hero-notes p{max-width:none;margin:0;color:#f0ddd2;font-size:.85rem;line-height:1.45}
-.scene--radio.radio-advent .radio-hero-notes p+p{margin-top:.5rem}
 .advent-intro{text-align:center;margin:1rem auto 1.4rem;max-width:38ch;color:var(--ivory);line-height:1.5}
 .advent-intro p{margin:.3rem 0}
 .advent-kicker{color:var(--gold,#f5deae);font-family:var(--font-display);font-size:1.35rem}
@@ -35,8 +32,7 @@
 .advent-message{margin:1.1rem 0;padding:1rem;border-radius:15px;background:#1b1929b8;border:1px solid #ab8b7366}
 .advent-message h3{margin:0 0 .5rem;color:#ffe0b3;font:500 1.3rem/1.2 var(--font-display)}
 .advent-message p{margin:0;color:#f1e3d9;line-height:1.6}
-.advent-replay-options{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem 1.4rem;margin:.8rem 0}
-.advent-replay{color:#f4cf9d;text-decoration:underline;text-underline-offset:3px;padding:.3rem 0}
+.advent-replay{display:block;text-align:center;color:#f4cf9d;text-decoration:underline;text-underline-offset:3px;margin:.8rem 0;padding:.3rem 0}
 .advent-mystery{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 37%,#65435a 0,#39283c 42%,#1b1a2df5 100%);animation:adventMysteryPanel .72s cubic-bezier(.2,.8,.2,1) both}
 .advent-mystery::before{content:"";position:absolute;z-index:0;top:5%;left:50%;width:min(75%,330px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#e9b77938 0,#d68c8422 37%,transparent 68%);filter:blur(16px);pointer-events:none;animation:adventMysteryAura 1.25s ease-out both}
 .advent-mystery>*{position:relative;z-index:1}
@@ -49,9 +45,7 @@
 .advent-mystery .advent-player__count{animation:adventMysteryRise .55s ease-out .12s both}
 .advent-mystery h2{animation:adventMysteryRise .58s ease-out .48s both}
 .advent-mystery>p:not(.advent-player__count){animation:adventMysteryRise .58s ease-out .62s both}
-.advent-listen-options{display:grid;gap:.6rem;animation:adventMysteryRise .62s ease-out .76s both}
 .advent-listen-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;text-decoration:none;animation:adventMysteryRise .62s ease-out .76s both}
-.advent-listen-options .advent-listen-link{animation:none}
 @keyframes adventMysteryPanel{0%{opacity:0;transform:translateY(20px) scale(.97);box-shadow:0 0 0 #e4ad7500}65%{opacity:1;box-shadow:0 0 38px #e4ad7550}100%{opacity:1;transform:none;box-shadow:0 18px 45px #0e0715b5}}
 @keyframes adventMysteryAura{from{opacity:0;transform:translateX(-50%) scale(.35)}60%{opacity:1}to{opacity:.7;transform:translateX(-50%) scale(1)}}
 @keyframes adventMysteryCardIn{0%{opacity:0;transform:perspective(650px) rotateY(-70deg) rotateZ(-8deg) translateY(26px) scale(.83)}65%{opacity:1;transform:perspective(650px) rotateY(9deg) rotateZ(2deg) translateY(-6px) scale(1.04)}100%{opacity:1;transform:perspective(650px) rotateY(0) rotateZ(0) translateY(0) scale(1)}}
@@ -71,8 +65,8 @@
   .advent-player__meta h2{font-size:clamp(1.45rem,6vw,1.8rem)}
   .advent-message{margin:.8rem 0;padding:.85rem}
 }
-@media(prefers-reduced-motion:reduce){.advent-card__inner,.advent-card.is-revealing,.advent-card.is-revealing .advent-card__inner,.advent-mystery,.advent-mystery::before,.advent-mystery__seal,.advent-mystery__seal::after,.advent-mystery__star,.advent-mystery .advent-player__count,.advent-mystery h2,.advent-mystery>p:not(.advent-player__count),.advent-mystery .advent-listen-options,.advent-mystery .advent-listen-link{animation:none;transition:none}}
-.rm .advent-card__inner,.rm .advent-card.is-revealing,.rm .advent-card.is-revealing .advent-card__inner,.rm .advent-mystery,.rm .advent-mystery::before,.rm .advent-mystery__seal,.rm .advent-mystery__seal::after,.rm .advent-mystery__star,.rm .advent-mystery .advent-player__count,.rm .advent-mystery h2,.rm .advent-mystery>p:not(.advent-player__count),.rm .advent-mystery .advent-listen-options,.rm .advent-mystery .advent-listen-link{animation:none;transition:none}
+@media(prefers-reduced-motion:reduce){.advent-card__inner,.advent-card.is-revealing,.advent-card.is-revealing .advent-card__inner,.advent-mystery,.advent-mystery::before,.advent-mystery__seal,.advent-mystery__seal::after,.advent-mystery__star,.advent-mystery .advent-player__count,.advent-mystery h2,.advent-mystery>p:not(.advent-player__count),.advent-mystery .advent-listen-link{animation:none;transition:none}}
+.rm .advent-card__inner,.rm .advent-card.is-revealing,.rm .advent-card.is-revealing .advent-card__inner,.rm .advent-mystery,.rm .advent-mystery::before,.rm .advent-mystery__seal,.rm .advent-mystery__seal::after,.rm .advent-mystery__star,.rm .advent-mystery .advent-player__count,.rm .advent-mystery h2,.rm .advent-mystery>p:not(.advent-player__count),.rm .advent-mystery .advent-listen-link{animation:none;transition:none}
 /* Cartas con fecha (se abren el 1 de enero) */
 .advent-card.is-dated{opacity:.8}
 .advent-card__date{position:absolute;left:50%;bottom:8%;translate:-50% 0;padding:.15rem .45rem;border-radius:999px;background:#1d141fcc;border:1px solid #e8c48a80;color:#f6dca8;font-size:.62rem;font-weight:700;letter-spacing:.06em;white-space:nowrap}
