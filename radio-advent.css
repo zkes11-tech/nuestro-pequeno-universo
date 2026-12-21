@@ -32,6 +32,7 @@
 .advent-message{margin:1.1rem 0;padding:1rem;border-radius:15px;background:#1b1929b8;border:1px solid #ab8b7366}
 .advent-message h3{margin:0 0 .5rem;color:#ffe0b3;font:500 1.3rem/1.2 var(--font-display)}
 .advent-message p{margin:0;color:#f1e3d9;line-height:1.6}
+.advent-song-note{margin:.85rem .15rem 1rem;padding:.7rem .85rem;border-left:2px solid #d8b58a8c;border-radius:0 10px 10px 0;background:#fff4df0a;color:#dfcebf;font-size:.83rem;font-style:italic;line-height:1.5}
 .advent-replay{display:block;text-align:center;color:#f4cf9d;text-decoration:underline;text-underline-offset:3px;margin:.8rem 0}
 .advent-mystery{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 37%,#65435a 0,#39283c 42%,#1b1a2df5 100%);animation:adventMysteryPanel .72s cubic-bezier(.2,.8,.2,1) both}
 .advent-mystery::before{content:"";position:absolute;z-index:0;top:5%;left:50%;width:min(75%,330px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#e9b77938 0,#d68c8422 37%,transparent 68%);filter:blur(16px);pointer-events:none;animation:adventMysteryAura 1.25s ease-out both}

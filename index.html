@@ -2066,6 +2066,7 @@ const CONFIG = {
   /* --- RADIO --------------------------------------------------------------
      Edita cada mensaje aquí, uno por uno. Son textos originales inspirados
      en el tema de cada canción; no son fragmentos de sus letras. */
+  radioNote: '(No todo lo que dicen las letras tiene que ver con nosotros. Me quedo con lo bonito de cada canción y con la forma en que me hace pensar en ti.)',
   radioMessages: {
     'sobelove': 'Me gusta pensar que lo nuestro fue creciendo sin prisa, hasta volverse una de las cosas más bonitas de mis días. Contigo hasta los momentos difíciles se sienten más ligeros.',
     'nina-bonita': 'Esta es la misma canción que puse en la historia de nuestro 31. Me recuerda a ese momento y a lo bonito que fue darme cuenta de que me estaba enamorando de ti.',
@@ -4304,6 +4305,7 @@ registerScene('radio', {
       h('div', { class: 'advent-message' },
         h('h3', { text: 'Por qué elegí esta canción' }),
         h('p', { text: CONFIG.radioMessages[song.id] || '' })),
+      h('p', { class: 'advent-song-note', text: CONFIG.radioNote }),
       h('a', { class: 'advent-replay', href: `https://open.spotify.com/track/${song.spotifyId}`,
         target: '_blank', rel: 'noopener noreferrer', text: 'Volver a escuchar en Spotify ↗' }),
       i + 1 < CONFIG.songs.length && this.dateLocked(CONFIG.songs[i + 1]) ? h('div', { class: 'advent-lock-note' }, h('p', { text: `La siguiente carta se desbloquea el ${unlockDay(CONFIG.songs[i + 1].unlockAt)} ♡` }), LiveCountdown.el(CONFIG.songs[i + 1].unlockAt)) :
@@ -4837,7 +4839,7 @@ const GAMES = {
     endingVideo: 'assets/videos/encuentrame.mp4',
     loreVideo: null,
     desc: 'Encuéntrame y rompe el hechizo de la bruja.',
-    instructions: () => 'Guía a Danna por el jardín hasta encontrar a Santiago. Desliza el dedo o usa las flechas para romper el hechizo.' },
+    instructions: () => 'Guía a Danna por el jardín hasta encontrar a Santiago. Usa las flechas para romper el hechizo.' },
   memory: { title: 'Memoria del amor', icon: 'i-cards', reward: 'reward-memory', create: createMemory,
     desc: 'Encuentra las parejas de lunas, flores y estrellas.',
     instructions: () => 'Voltea dos cartas a la vez y encuentra todas las parejas.' },
@@ -5431,7 +5433,7 @@ function createMaze(ctx) {
   const C = CONFIG.games.maze || {}; const cols = clamp(C.cols || 9, 5, 15), rows = clamp(C.rows || 13, 5, 21);
   const N = 1, E = 2, Sd = 4, W = 8; const DIRS = { up: [0, -1, N, Sd], right: [1, 0, E, W], down: [0, 1, Sd, N], left: [-1, 0, W, E] };
   const TX = 2 * cols + 1, TY = 2 * rows + 1, TW = 8;   // casillas de pixel art: celdas, setos y postes
-  let grid, cv, raf = 0, running = false, steps = 0, her, him, drawPos, trail, holdT = 0, meetT = -1, last = 0, swipe = null, bumpT = 0, seedN = 1, bg = null, terrain = null, bgKey = -1, autoDir = null, autoT = 0;
+  let grid, cv, raf = 0, running = false, steps = 0, her, him, drawPos, trail, holdT = 0, meetT = -1, last = 0, bumpT = 0, seedN = 1, bg = null, terrain = null, bgKey = -1;
   // Backtracking iterativo: genera un laberinto "perfecto" (existe exactamente un camino entre dos celdas).
   function generate() {
     grid = Array.from({ length: rows }, () => Array(cols).fill(N | E | Sd | W));
@@ -5518,21 +5520,14 @@ function createMaze(ctx) {
     const { view } = cv; const ts = Math.min((view.w - 12) / TX, (view.h - 12) / TY);
     return { ts, ox: Math.round((view.w - ts * TX) / 2), oy: Math.round((view.h - ts * TY) / 2) };
   }
-  function reset() { generate(); her = { c: 0, r: rows - 1 }; him = { c: cols - 1, r: 0 }; drawPos = { x: her.c, y: her.r }; trail = new Set([`0,${rows - 1}`]); steps = 0; meetT = -1; autoDir = null; autoT = 0; }
+  function reset() { generate(); her = { c: 0, r: rows - 1 }; him = { c: cols - 1, r: 0 }; drawPos = { x: her.c, y: her.r }; trail = new Set([`0,${rows - 1}`]); steps = 0; meetT = -1; }
   const hud = () => ctx.hud([['Pasos', steps]]);
-  function openings(c, r) { return [N, E, Sd, W].filter((b) => !(grid[r][c] & b)).length; }
-  function move(dir, slide) {
+  function move(dir) {
     if (!running || meetT >= 0) return false;
-    autoDir = null;
     const [dx, dy, bit] = DIRS[dir];
     if (grid[her.r][her.c] & bit) { Sound.sfx('bump'); bumpT = .18; if (navigator.vibrate) navigator.vibrate(8); return false; }
     her.c += dx; her.r += dy; steps++; trail.add(`${her.c},${her.r}`); hud();
     if (her.c === him.c && her.r === him.r) { meetT = 0; Sound.sfx('win'); return false; }
-    if (slide && openings(her.c, her.r) === 2) {
-      const opposite = DIRS[dir][3];
-      const next = Object.entries(DIRS).find(([, d]) => d[2] !== opposite && !(grid[her.r][her.c] & d[2]));
-      if (next) { autoDir = next[0]; autoT = .13; }
-    }
     return true;
   }
   function draw(dt) {
@@ -5567,10 +5562,9 @@ function createMaze(ctx) {
     drawHeart(g, herPhoto, herSprite, Math.round(hx - sw / 2), Math.round(hy - sh / 2), sw, sh);
   }
   function frame(t) { if (!running) return; raf = requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000); last = t;
-    if (autoDir) { autoT -= dt; if (autoT <= 0) move(autoDir, true); }
     draw(dt);
   }
-  // controles: botones (mantener pulsado repite), deslizar y teclado
+  // Controles: flechas táctiles (mantener pulsado repite) y teclado.
   const stopHold = () => { clearInterval(holdT); holdT = 0; };
   const keyMap = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
   const onKey = (e) => { if (keyMap[e.key] && running) { e.preventDefault(); move(keyMap[e.key]); } };
@@ -5586,15 +5580,8 @@ function createMaze(ctx) {
         b.addEventListener('click', (e) => { if (e.detail === 0) move(dir); });   // teclado (Enter/Espacio)
         pad.append(b);
       });
-      layoutEl.append(wrap, h('p', { class: 'maze-hint', text: 'Desliza para avanzar por el camino o usa las flechas.' }), pad); stage.append(layoutEl);
+      layoutEl.append(wrap, h('p', { class: 'maze-hint', text: 'Usa las flechas para recorrer el laberinto.' }), pad); stage.append(layoutEl);
       cv = makeCanvas(wrap); cv.canvas.setAttribute('aria-label', 'Laberinto');
-      cv.canvas.addEventListener('pointerdown', (e) => { if (!running) return; e.preventDefault(); swipe = { x: e.clientX, y: e.clientY }; cv.canvas.setPointerCapture(e.pointerId); });
-      cv.canvas.addEventListener('pointerup', (e) => {
-        if (!swipe) return; const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-        move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'), true);
-      });
-      cv.canvas.addEventListener('pointercancel', () => { swipe = null; });
       document.addEventListener('keydown', onKey);
       reset(); hud(); cv.view.onResize = () => draw(0); draw(0);
     },
