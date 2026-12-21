@@ -2410,6 +2410,12 @@ const Store = (() => {
       }
       base.settings = Object.assign(defaults().settings, base.settings || {});
       delete base.settings.motion;
+      // Las aperturas hechas durante pruebas con fechas adelantadas no cuentan para la fecha final.
+      if (!base.surprisesOpened || Array.isArray(base.surprisesOpened)) base.surprisesOpened = {};
+      for (const surprise of CONFIG.surprises) {
+        const openedAt = base.surprisesOpened[surprise.id];
+        if (surprise.unlockAt && openedAt && openedAt < Date.parse(surprise.unlockAt)) delete base.surprisesOpened[surprise.id];
+      }
       // el sonido ahora viene encendido por defecto: los ajustes guardados antes de este cambio se encienden una vez
       if (!data.settings || data.settings.soundV !== 2) Object.assign(base.settings, { ambient: true, sfx: true, soundV: 2 });
       return base;
