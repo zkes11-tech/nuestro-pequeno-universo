@@ -2153,12 +2153,12 @@ const CONFIG = {
     { id: 'surprise-hello', title: 'Un primer regalo', unlockAt: null, type: 'text',
       // ✏️ Separa párrafos con \n\n. Un párrafo que empieza con "> " se muestra como frase destacada.
       body: 'Si encontraste este cofre, ya descubriste que este jardín tiene secretos.\n\n> A veces lo de menos es el regalo, el dinero o cualquier otra cosa.\n\nLo que más me gusta es ver cómo te gustan las cosas. Eso me hace tan feliz que, apenas te doy un regalo, ya estoy pensando cuál será el próximo.\n\nPor eso iré dejando aquí sorpresas de vez en cuando. Vuelve a mirar, {apodo}.' },
-    { id: 'surprise-christmas', title: 'Navidad', unlockAt: null, type: 'letter', letterId: 'letter-christmas' },
+    { id: 'surprise-christmas', title: 'Navidad', unlockAt: '2026-12-25T00:00:00-05:00', type: 'letter', letterId: 'letter-christmas' },
     { id: 'surprise-new-year', title: 'Año Nuevo', unlockAt: '2027-01-01T00:00:00-05:00', type: 'text',
       unlocksFlower: 'rose',                     // al abrirla se desbloquea la rosa del invernadero
       boxMessage: 'Lo verás cuando llegues…',    // ✏️ mensaje dentro de la caja
       // ✏️ texto de Santiago. La línea [[caja]] muestra la caja rosada que se abre.
-      body: 'Feliz año nuevo, {apodo}.\n\nOjalá este año nuevo sea junto a ti. Pero no solo este, sino también el siguiente, y el siguiente del siguiente, y el siguiente del siguiente del siguiente…\n\nNo sabes cuánto me ilusiona tenerte siempre conmigo, porque tú has hecho mis días mucho más felices: les diste luz, me has hecho sonreír de verdad y sentir cosas mucho más grandes que todo el universo.\n\n> Te doy esta rosa porque es la única manera de darte algo estando tan lejos.\n\nPero cuando vuelvas, te tengo algo…\n\n[[caja]]' }
+      body: 'Feliz año nuevo, {apodo}.\n\nOjalá este año nuevo sea junto a ti. Pero no solo este, sino también el siguiente, y el siguiente del siguiente, y el siguiente del siguiente del siguiente…\n\nNo sabes cuánto me ilusiona tenerte siempre conmigo, porque tú has hecho mis días mucho más felices: les diste luz, me has hecho sonreír de verdad y sentir cosas mucho más grandes que todo el universo.\n\nMe alegra tanto que ya llevemos dos meses juntos. Pero desde que empezamos a hablar me hiciste muy feliz. Contigo siento que lo tengo todo; no necesito a nadie más si te tengo a ti. No sabes lo afortunado que me siento de que estés a mi lado. No es solo que seas un premio para mí: me haces sentir el dueño de todo el universo, porque tú eres mi universo. 💝\n\n> Te doy esta rosa porque es la única manera de darte algo estando tan lejos.\n\nPero cuando vuelvas, te tengo algo…\n\n[[caja]]' }
     // Ejemplo (rellena la fecha real y quita las barras):
     // { id:'surprise-birthday', title:'Tu cumpleaños', unlockAt:'2027-MM-DDT00:00:00-05:00', type:'text', body:'…' },
     // { id:'surprise-anniversary', title:'Nuestro aniversario', unlockAt:'…', type:'game', game:'maze', body:'…' }
