@@ -1,5 +1,8 @@
 .scene--radio.radio-advent .radio-wrap{max-width:560px;padding-bottom:calc(var(--safe-b) + 3rem)}
 .scene--radio.radio-advent .turntable{width:min(54vw,190px);margin-bottom:.7rem}
+.scene--radio.radio-advent .radio-hero-notes{max-width:min(100%,560px);margin:.85rem auto 0;padding:.75rem .9rem;border:1px solid #d1a67280;border-radius:15px;background:#251a30d9;box-shadow:0 8px 24px #1008176b}
+.scene--radio.radio-advent .radio-hero-notes p{max-width:none;margin:0;color:#f0ddd2;font-size:.85rem;line-height:1.45}
+.scene--radio.radio-advent .radio-hero-notes p+p{margin-top:.5rem}
 .advent-intro{text-align:center;margin:1rem auto 1.4rem;max-width:38ch;color:var(--ivory);line-height:1.5}
 .advent-intro p{margin:.3rem 0}
 .advent-kicker{color:var(--gold,#f5deae);font-family:var(--font-display);font-size:1.35rem}
@@ -32,7 +35,6 @@
 .advent-message{margin:1.1rem 0;padding:1rem;border-radius:15px;background:#1b1929b8;border:1px solid #ab8b7366}
 .advent-message h3{margin:0 0 .5rem;color:#ffe0b3;font:500 1.3rem/1.2 var(--font-display)}
 .advent-message p{margin:0;color:#f1e3d9;line-height:1.6}
-.advent-song-note{margin:.85rem .15rem 1rem;padding:.7rem .85rem;border-left:2px solid #d8b58a8c;border-radius:0 10px 10px 0;background:#fff4df0a;color:#dfcebf;font-size:.83rem;font-style:italic;line-height:1.5}
 .advent-replay-options{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem 1.4rem;margin:.8rem 0}
 .advent-replay{color:#f4cf9d;text-decoration:underline;text-underline-offset:3px;padding:.3rem 0}
 .advent-mystery{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 37%,#65435a 0,#39283c 42%,#1b1a2df5 100%);animation:adventMysteryPanel .72s cubic-bezier(.2,.8,.2,1) both}
@@ -50,7 +52,6 @@
 .advent-listen-options{display:grid;gap:.6rem;animation:adventMysteryRise .62s ease-out .76s both}
 .advent-listen-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;text-decoration:none;animation:adventMysteryRise .62s ease-out .76s both}
 .advent-listen-options .advent-listen-link{animation:none}
-.advent-source-note{margin:.2rem auto 0!important;max-width:37ch;color:#e4c8ba;font-size:.85rem;line-height:1.45}
 @keyframes adventMysteryPanel{0%{opacity:0;transform:translateY(20px) scale(.97);box-shadow:0 0 0 #e4ad7500}65%{opacity:1;box-shadow:0 0 38px #e4ad7550}100%{opacity:1;transform:none;box-shadow:0 18px 45px #0e0715b5}}
 @keyframes adventMysteryAura{from{opacity:0;transform:translateX(-50%) scale(.35)}60%{opacity:1}to{opacity:.7;transform:translateX(-50%) scale(1)}}
 @keyframes adventMysteryCardIn{0%{opacity:0;transform:perspective(650px) rotateY(-70deg) rotateZ(-8deg) translateY(26px) scale(.83)}65%{opacity:1;transform:perspective(650px) rotateY(9deg) rotateZ(2deg) translateY(-6px) scale(1.04)}100%{opacity:1;transform:perspective(650px) rotateY(0) rotateZ(0) translateY(0) scale(1)}}

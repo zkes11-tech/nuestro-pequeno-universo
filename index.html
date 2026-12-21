@@ -1763,6 +1763,10 @@ body.garden-returning .scene.is-leaving:not(.scene--garden) .scene-inner{opacity
     <div class="scene-hero">
       <span class="eyebrow">El rincón del tocadiscos</span>
       <h1 id="radio-title" class="scene-heading" tabindex="-1">Nuestra radio</h1>
+      <div class="radio-hero-notes">
+        <p>(No todo lo que dicen las letras tiene que ver con nosotros. Me quedo con lo bonito de cada canción y con la forma en que me hace pensar en ti.)</p>
+        <p>También te las dejé en YouTube Music por si Spotify se pone a cambiarte la canción y no te deja escucharla bien jajaja ♡</p>
+      </div>
     </div>
     <div class="radio-wrap">
       <div class="turntable turntable-photo" data-slot="turntable" aria-hidden="true"><img src="assets/photos/turntable.webp" alt="" decoding="async"></div>
@@ -2066,7 +2070,6 @@ const CONFIG = {
   /* --- RADIO --------------------------------------------------------------
      Edita cada mensaje aquí, uno por uno. Son textos originales inspirados
      en el tema de cada canción; no son fragmentos de sus letras. */
-  radioNote: '(No todo lo que dicen las letras tiene que ver con nosotros. Me quedo con lo bonito de cada canción y con la forma en que me hace pensar en ti.)',
   radioMessages: {
     'sobelove': 'Me gusta pensar que lo nuestro fue creciendo sin prisa, hasta volverse una de las cosas más bonitas de mis días. Contigo hasta los momentos difíciles se sienten más ligeros.',
     'nina-bonita': 'Esta es la misma canción que puse en la historia de nuestro 31. Me recuerda a ese momento y a lo bonito que fue darme cuenta de que me estaba enamorando de ti.',
@@ -4298,8 +4301,7 @@ registerScene('radio', {
           h('a', { class: 'btn btn--rose advent-listen-link', href: `https://open.spotify.com/track/${song.spotifyId}`,
             target: '_blank', rel: 'noopener noreferrer', onclick: () => this.visitSong(i), text: 'Escuchar en Spotify ↗' }),
           h('a', { class: 'btn btn--ghost advent-listen-link', href: `https://music.youtube.com/watch?v=${song.youtubeId}`,
-            target: '_blank', rel: 'noopener noreferrer', onclick: () => this.visitSong(i), text: 'Escuchar en YouTube Music ↗' }),
-          h('p', { class: 'advent-source-note', text: 'También te la dejé en YouTube Music por si Spotify se pone a cambiarte la canción y no te deja escucharla bien jajaja ♡' })));
+            target: '_blank', rel: 'noopener noreferrer', onclick: () => this.visitSong(i), text: 'Escuchar en YouTube Music ↗' })));
   },
   playerCard(song, i) {
     return h('section', { class: 'advent-player', 'data-slot': 'radio-player', 'aria-label': `Carta revelada: ${song.title}` },
@@ -4309,7 +4311,6 @@ registerScene('radio', {
       h('div', { class: 'advent-message' },
         h('h3', { text: 'Por qué elegí esta canción' }),
         h('p', { text: CONFIG.radioMessages[song.id] || '' })),
-      h('p', { class: 'advent-song-note', text: CONFIG.radioNote }),
       h('div', { class: 'advent-replay-options' },
         h('a', { class: 'advent-replay', href: `https://open.spotify.com/track/${song.spotifyId}`,
           target: '_blank', rel: 'noopener noreferrer', text: 'Spotify ↗' }),
