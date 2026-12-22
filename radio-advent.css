@@ -1,4 +1,5 @@
 .scene--radio.radio-advent .radio-wrap{max-width:560px;padding-bottom:calc(var(--safe-b) + 3rem)}
+.scene--radio .scene-hero .radio-note{max-width:39ch;color:#f1ddd0;text-shadow:0 2px 14px #140a1ee8}
 .scene--radio.radio-advent .turntable{width:min(54vw,190px);margin-bottom:.7rem}
 .advent-intro{text-align:center;margin:1rem auto 1.4rem;max-width:38ch;color:var(--ivory);line-height:1.5}
 .advent-intro p{margin:.3rem 0}
